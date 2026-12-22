@@ -1,8 +1,17 @@
 # Genererade rapporter och säkerhetskopior
 /reports/
 /backups/
-# Lokala hemligheter (använd aldrig riktiga uppgifter i övningsmiljön)
+
+
+# Hemliga uppgifter
 .env
 .env.*
 *.pem
-*.key
+*i.key
+
+# Diverse onödiga filer
+
+*.swp
+*.swo
+
+
