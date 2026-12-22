@@ -10,6 +10,30 @@ Alla data, loggar och konfigurationsvärden är fiktiva. Ingen databashanterare 
 - `data/`: fiktiva CSV-filer för backupövningar.
 
 ## Körinstruktioner
+### L1
+
+```analyze-log.sh``` är ett bashscript som läser och plockar ut rader med statusen "ERROR". 
+Körs från projektroten ~/automation_course/dba-automation:
+
+```
+bash scripts/analyze-log.sh
+``` 
+
+Bashscriptet skapar filen reports/errors.txt samt dess mapp reports/ om denna inte redan finns. Textfilens innehåll kan bland annat analyseras med:
+
+```
+cat reports/database-errors.txt
+wc -l reports/database-errors.txt
+```
+Cat listar error-raderna, wc -l listar antalet, här 5. 
+
+
+
+
+
+
+
+
 Komplettera denna del med instruktioner för dina egna skript och playbooks under kursen.
 Kör kommandon från projektets rotkatalog om inget annat anges.
 
