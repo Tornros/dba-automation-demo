@@ -16,3 +16,5 @@ För att se vårt resultat:
 
 ```wc -l reports/errors.txt```
 *Skriver ut antalet error-rader, här 5*
+
+![1.1_a](\inlämning\images\1.1_a)

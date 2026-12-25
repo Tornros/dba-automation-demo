@@ -14,4 +14,6 @@
 *.swp
 *.swo
 
+*.Zone.Identifier 
+# Ovan är extrafil från Windows, behövs inte för projektet
 

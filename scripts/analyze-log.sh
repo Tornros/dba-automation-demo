@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-#Skapar rapportmapp om sådan inte finns
+#Skapar rapportmapp, om sådan inte finns
 mkdir -p reports
 
 #Söker på error, skapar .txt fil i ovan mapp
