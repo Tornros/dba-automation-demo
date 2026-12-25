@@ -41,7 +41,7 @@ Jag vill även särskilja rapportfilerna med namn, baserat på vilken fil som an
 
 ```$(basename "$logfile")_...```
 
-Detta ger oss rapportfiler som ser ut som följande, särskiljda med namn samt tidsstämpel:
+Detta ger oss rapportfiler som ser ut som följande, döpta efter sitt namn samt tidsstämpel när analysen genomfördes:
 
 ![1.1_c](images/1.1_c.png)
 

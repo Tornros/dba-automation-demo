@@ -13,7 +13,7 @@ fi
 # Kontrollerar att loggfilen går att läsa. Om inte avslutas koden. 
 
 mkdir -p reports
-# Skapar rapportmapp, om sådan inte finns. Om mkdir misslyckas avslutas scriptet. 
+# Skapar rapportmapp, om sådan inte finns. 
 
 grep -E '^[0-9-]+ [0-9:]+ ERROR ' "$logfile" > reports/$(basename "$logfile")_"$stamp"_errors.txt
 # Söker på error, skapar .txt fil i ovan mapp. Vår variabel "$logfile" dyker återigen upp istället för en fast sökväg. 
