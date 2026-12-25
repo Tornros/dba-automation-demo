@@ -21,9 +21,13 @@ För att se vårt resultat:
 
 ![1.1_a](images/1.1_a.png)
 
-Vi kan även använda dett script för att analysera en annan fil. För att göra detta lägger vi till vilken loggfil som ska analyseras, till exempel:
+Vi kan även använda detta script för att analysera en annan fil. För att göra detta lägger vi till vilken loggfil som ska analyseras, till exempel:
 
 ```bash scripts/analyze-log.sh logs/demo.log```
+
+Här får vi två träffar:
+
+![1.1_b](images/1.1_b.png)
 
 Anges ingen fil hänvisar koden till sin "reservfil" logs/database.log:
 
