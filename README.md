@@ -5,7 +5,8 @@
 ### 1.1 Automatisering med Bash
 Bash-skriptet ```scripts/analyze-log.sh``` läser vår loggfil, sparar alla rader som innehåller "ERROR" samt sparar denna data som en .txt-fil i ```reports/```.
 
-Scriptet körs från projektets rotmapp med följande kommando. Anges ingen specifik loggfil hänvisas koden automatiskt till "logs/database.log":
+Anges ingen specifik loggfil hänvisas koden till "standardfilen" ```logs/database.log``` genom scriptets första rad ```logfile="${1:-logs/database.log}"```.
+Scriptet körs från projektets rotmapp med följande kommando:
 
 ```bash scripts/analyze-log.sh```
 
@@ -29,17 +30,19 @@ Här får vi två träffar:
 
 ![1.1_b](images/1.1_b.png)
 
-Anges ingen fil hänvisar koden till sin "reservfil" logs/database.log:
+#### Tidsstämpel och namn
 
-```logfile="${1:-logs/database.log}"```
-
-För att särskilja mellan error.txt-filer har jag valt att lägga till både tidsstämpel och namn till dessa filer. Tidsstämpeln gjordes med en variabel:
+För att hålla isär våra skapade rapportfiler vill jag särskilja rapportfilerna med namn, baserat på *vilken* fil som analyserats *när*. Unika namn undviker även problemet att gamla rapportfiler skrivs över. Tidsstämpeln gjordes med en variabel i början av skriptet:
 
 ```stamp=$(date +%Y%m%d-%H%M%S)```
 
-Jag vill även särskilja rapportfilerna med namn, baserat på vilken fil som analyserats. Den tidigare definierade variabeln ```$logfile``` dyker upp igen, men här tog jag hjälp av Claude för att ta bort sökvägen och endast behålla filnamnet, genom *basename*: 
+Den tidigare definierade variabeln ```$logfile``` dyker upp igen, men här tog jag hjälp av Claude för att ta bort sökvägen och endast behålla filnamnet, genom *basename*: 
 
 ```$(basename "$logfile")_...```
+
+Vårt slutgiltiga namn kommer alltså se ut som följande:
+
+```... > reports/$(basename "$logfile")_"$stamp"_errors.txt```
 
 Detta ger oss rapportfiler som ser ut som följande, döpta efter sitt namn samt tidsstämpel när analysen genomfördes:
 
