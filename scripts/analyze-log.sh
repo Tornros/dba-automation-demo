@@ -15,7 +15,7 @@ fi
 mkdir -p reports
 # Skapar rapportmapp, om sådan inte finns. Om mkdir misslyckas avslutas scriptet. 
 
-grep -E '^[0-9-]+ [0-9:]+ ERROR ' "$logfile" > reports/(basename "$logfile")_"$stamp"_errors.txt
+grep -E '^[0-9-]+ [0-9:]+ ERROR ' "$logfile" > reports/$(basename "$logfile")_"$stamp"_errors.txt
 # Söker på error, skapar .txt fil i ovan mapp. Vår variabel "$logfile" dyker återigen upp istället för en fast sökväg. 
 # (basenname "$logfile") döper filen efter vilken logfil som har analyserats.
 # "$stamp" ger filnamnet en tidsstämpel.

@@ -3,9 +3,9 @@
 
 ## Del 1
 ### 1.1 Automatisering med Bash
-Bash-skriptet ```scripts/analyze-log.sh``` läser vår loggfil, sparar alla rader som innehåller "ERROR" samt sparar denna data som en .txt-fil i ```reports/errors.txt```.
+Bash-skriptet ```scripts/analyze-log.sh``` läser vår loggfil, sparar alla rader som innehåller "ERROR" samt sparar denna data som en .txt-fil i ```reports/```.
 
-Scriptet körs från projektets rotmapp med följande kommando:
+Scriptet körs från projektets rotmapp med följande kommando. Anges ingen specifik loggfil hänvisas koden automatiskt till "logs/database.log":
 
 ```bash scripts/analyze-log.sh```
 
@@ -32,6 +32,18 @@ Här får vi två träffar:
 Anges ingen fil hänvisar koden till sin "reservfil" logs/database.log:
 
 ```logfile="${1:-logs/database.log}"```
+
+För att särskilja mellan error.txt-filer har jag valt att lägga till både tidsstämpel och namn till dessa filer. Tidsstämpeln gjordes med en variabel:
+
+```stamp=$(date +%Y%m%d-%H%M%S)```
+
+Jag vill även särskilja rapportfilerna med namn, baserat på vilken fil som analyserats. Den tidigare definierade variabeln ```$logfile``` dyker upp igen, men här tog jag hjälp av Claude för att ta bort sökvägen och endast behålla filnamnet, genom *basename*: 
+
+```$(basename "$logfile")_...```
+
+Detta ger oss rapportfiler som ser ut som följande, särskiljda med namn samt tidsstämpel:
+
+![1.1_c](images/1.1_c.png)
 
 ### 1.2 Konfigurationsändring med Bash
 
