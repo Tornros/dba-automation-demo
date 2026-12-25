@@ -6,29 +6,52 @@
 
 Bash-skriptet ```scripts/analyze-log.sh``` läser ```logs/database.log```, letar upp alla rader som innehåller "ERROR" och sparar denna data som en .txt-fil i ```reports/errors.txt```.
 
-Scriptet körs från från projektets rotmapp med följande kommando:
+Scriptet körs från projektets rotmapp med följande kommando:
 
-```bash scripts/analyze-log.sh```
+    ``bash scripts/analyze-log.sh```
 
 För att se vårt resultat:
 
-```cat reports/errors.txt```
+    ```cat reports/errors.txt```
 
 *Listar alla error-rader*
 
-```wc -l reports/errors.txt```
+    ```wc -l reports/errors.txt```
 
 *Skriver ut antalet error-rader, här 5*
 
-![1.1_a](\inlämning\images\1.1_a.png)
+![1.1_a](images/1.1_a.png)
 
 ### 1.2 Konfigurationsändring med Bash
 
+Scriptet körs återigen från rotmappen. För att sätta log_level till vårt standardvärde "WARNING":
 
+    ```bash scripts/change-config.sh``` 
 
-Givet att allt fungerat som det ska, får vi följande meddelande när vi kört scriptet:
+Har scriptet fungerat som det ska blir log_level "WARNING" i ```config/database.conf``` och vi får följande meddelande:
 
-![1.2_a](\inlämning\images\1.1_a.png)
+![1.2_a](images/1.1_a.png)
+
+Om inget värde ändras då det redan står "WARNING" får vi följande meddelande:
+
+![1.2_a](images/1.1_c.png)
+
+Vi kan även ändra "WARNING" till "INFO" eller "ERROR" genom att köra:
+
+```bash 
+bash cripts/change-config.sh config/database.conf <INFO/ERROR>
+```
+
+Till skillnad från vårt första bashkommando definierar vi här filens plats. I koden skriver vi ut "första platsens" och "andra platsens" värden som koden refererar till om ej annat anges. 
+
+```bash
+config="${1:-config/database.conf}"
+value="${2:-WARNING}"
+```
+
+Skriver vi då endast ```bash scripts/change-config.sh INFO``` tolkas filnamnet som "INFO" och vi får följande fel:
+
+![1.2_a](images/1.1_a.png)
 
 ### 1.5 AI-användning
 
