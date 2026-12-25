@@ -3,24 +3,31 @@
 
 ## Del 1
 ### 1.1 Automatisering med Bash
-
-Bash-skriptet ```scripts/analyze-log.sh``` läser ```logs/database.log```, letar upp alla rader som innehåller "ERROR" och sparar denna data som en .txt-fil i ```reports/errors.txt```.
+Bash-skriptet ```scripts/analyze-log.sh``` läser vår loggfil, sparar alla rader som innehåller "ERROR" samt sparar denna data som en .txt-fil i ```reports/errors.txt```.
 
 Scriptet körs från projektets rotmapp med följande kommando:
 
-    ``bash scripts/analyze-log.sh```
+```bash scripts/analyze-log.sh```
 
 För att se vårt resultat:
 
-    ```cat reports/errors.txt```
+```cat reports/errors.txt```
 
 *Listar alla error-rader*
 
-    ```wc -l reports/errors.txt```
+```wc -l reports/errors.txt```
 
 *Skriver ut antalet error-rader, här 5*
 
 ![1.1_a](images/1.1_a.png)
+
+Vi kan även använda dett script för att analysera en annan fil. För att göra detta lägger vi till vilken loggfil som ska analyseras, till exempel:
+
+```bash scripts/analyze-log.sh logs/demo.log```
+
+Anges ingen fil hänvisar koden till sin "reservfil" logs/database.log:
+
+```logfile="${1:-logs/database.log}"```
 
 ### 1.2 Konfigurationsändring med Bash
 
@@ -30,11 +37,11 @@ Scriptet körs återigen från rotmappen. För att sätta log_level till vårt s
 
 Har scriptet fungerat som det ska blir log_level "WARNING" i ```config/database.conf``` och vi får följande meddelande:
 
-![1.2_a](images/1.1_a.png)
+![1.2_a](images/1.2_a.png)
 
 Om inget värde ändras då det redan står "WARNING" får vi följande meddelande:
 
-![1.2_a](images/1.1_c.png)
+![1.2_c](images/1.2_c.png)
 
 Vi kan även ändra "WARNING" till "INFO" eller "ERROR" genom att köra:
 
@@ -51,7 +58,7 @@ value="${2:-WARNING}"
 
 Skriver vi då endast ```bash scripts/change-config.sh INFO``` tolkas filnamnet som "INFO" och vi får följande fel:
 
-![1.2_a](images/1.1_a.png)
+![1.2_b](images/1.2_b.png)
 
 ### 1.5 AI-användning
 
