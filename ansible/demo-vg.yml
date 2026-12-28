@@ -1,0 +1,25 @@
+---
+- name: Configure local DB demo VG
+  hosts: local 
+  gather_facts: false
+  vars: 
+    backup_path: "{{ playbook_dir }}/../backups/demo-managed"
+    config_path: "{{ playbook_dir }}/../config/database.conf"
+    backup_mode: '0750'
+    config_mode: '0640'
+    log_level: ERROR
+  tasks:
+    - name: Create demo backup directory
+      ansible.builtin.file:
+        path: "{{ backup_path }}"
+        state: directory
+        mode: "{{ backup_mode }}"
+
+    - name: Configure log level
+      ansible.builtin.lineinfile: 
+        path: "{{ config_path }}"
+        regexp: '^log_level='
+        line: "log_level={{ log_level }}"
+        mode: "{{ config_mode }}"
+
+

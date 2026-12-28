@@ -1,0 +1,17 @@
+---
+- name: Configure local DB demo
+  hosts: local
+  gather_facts: false #Samla systeminformation? 'false' inte standard
+  tasks: #Arbetsuppgifter
+    - name: Create demo backup directory
+      ansible.builtin.file: #Modul, hanterar filer och kataloger
+        path: "{{ playbook_dir }}/../backups/demo-managed" #Anger sökväg där playbook ligger
+        state: directory
+        mode: '0750'
+
+    - name: Configure log level
+      ansible.builtin.lineinfile:
+        path: "{{ playbook_dir }}/../config/database.conf"
+        regexp: '^log_level='
+        line: 'log_level=ERROR'
+        mode: '0640'
