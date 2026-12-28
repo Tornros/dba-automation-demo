@@ -1,0 +1,23 @@
+---
+- name: Configure DB settings
+  hosts: local
+  gather_facts: false
+  vars:
+    image_path: "{{ playbook_dir }}/../image/manager"
+    config_path: "{{ playbook_dir }}/../config/database.conf"
+    image_mode: '0750'
+    config_mode: '0640'
+    log_level: WARNING
+  tasks:
+    - name: Make image data directory
+      ansible.builtin.file:
+        path: "{{ image_path }}"
+        state: directory
+        mode: "{{ image_mode }}"
+
+    - name: Configure log level
+      ansible.builtin.lineinfile:
+        path: "{{ config_path }}"
+        regexp: '^log_level=' 
+        line: "log_level={{ log_level }}"
+        mode: "{{ config_mode }}"
