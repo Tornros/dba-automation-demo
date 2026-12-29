@@ -3,17 +3,17 @@
   hosts: local
   gather_facts: false
   vars:
-    image_path: "{{ playbook_dir }}/../image/manager"
+    archives_path: "{{ playbook_dir }}/../archives"
     config_path: "{{ playbook_dir }}/../config/database.conf"
-    image_mode: '0750'
+    archives_mode: '0750'
     config_mode: '0640'
     log_level: WARNING
   tasks:
-    - name: Make image data directory
+    - name: Make archives directory
       ansible.builtin.file:
-        path: "{{ image_path }}"
+        path: "{{ archives_path }}"
         state: directory
-        mode: "{{ image_mode }}"
+        mode: "{{ archives_mode }}"
 
     - name: Configure log level
       ansible.builtin.lineinfile:

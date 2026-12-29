@@ -79,6 +79,35 @@ Skriver vi då endast ```bash scripts/change-config.sh INFO``` tolkas filnamnet 
 
 ![1.2_b](images/1.2_b.png)
 
+### 1.3 Konfigurationshantering med Ansible
+
+```manager.yml```, vår Playbook, här finns våra tasks som ska utföras. Playbooken skapar (idempotent) mappen ```/reports```, ändrar loglevel i filen ```/config/database.conf``` samt ändrar rättigheter. Kommandot körs från projektroten:
+
+```ansible-playbook -i ansible/inventory.yml ansible/manager.yml```
+
+Innan scriptet körs:
+
+![1.3_a](images/1.3_a.png)
+
+Efter scriptet körs, vår nya mapp har skapats:
+
+![1.3_b](images/1.3_b.png)
+![1.3_c](images/1.3_c.png)
+
+Om log_level redan = ... och mappen /archives/ redan finns sker inga ändringar.
+![1.3_unchanged](images/1.3_unchanged.png)
+
+#### Rättigheter
+```config/database.conf```: 0750, ägaren får läsa, skriva och gå in. Gruppen får läsa och gå in. Övriga får inga rättigheter.
+```reports/```: 0640, ägaren får läsa och skriva. Grupper får läsa. Övriga får inga rättigheter.
+
+### 1.4 Versionhantering
+
+Under projektets gång har jag kontinuerlig arbetat med Git och GitHub, för att kunna versionshantera mitt arbete, samt även komma åt och dela med mig av arbetet via internet. 
+
+```.gitignore``` säkerställer att endast relevanta filer delas, samt att irrelevanta och hemliga filer inte syns på repot. 
+
+
 ### 1.5 AI-användning
 
-Under projektets gång har jag i viss utsträckning använt mig av LLM-verktyged Claude, då detta, i min mening, förklarar och bryter ner kod på ett sätt som är enkelt att förstå. Jag har använd Claude för att förklara vad exakata komponenter av ett script gör, för att jag själv ska kunna implementera detta i den bashkod som skrivits för detta projekt. 
+nder projektets gång har jag i viss utsträckning använt mig av LLM-verktyged Claude, då detta, i min mening, förklarar och bryter ner kod på ett sätt som är enkelt att förstå. Jag har använd Claude för att förklara vad exakata komponenter av ett script gör, för att jag själv ska kunna implementera detta i den bashkod som skrivits för detta projekt. 
