@@ -50,7 +50,7 @@ Detta ger oss rapportfiler som ser ut som följande, döpta efter sitt namn samt
 
 ### 1.2 Konfigurationsändring med Bash
 
-Scriptet körs återigen från rotmappen. För att sätta log_level till vårt standardvärde "WARNING":
+```change_config.sh``` körs återigen från rotmappen. För att sätta log_level till vårt standardvärde "WARNING":
 
     ```bash scripts/change-config.sh``` 
 
@@ -89,16 +89,16 @@ Innan scriptet körs:
 
 ![1.3_a](images/1.3_a.png)
 
-Efter scriptet körs, vår nya mapp har skapats:
+Efter scriptet körts har vår nya mapp skapats:
 
 ![1.3_b](images/1.3_b.png)
 ![1.3_c](images/1.3_c.png)
 
-Log_level har ändrats i ```/config/database.conf```:
+Även log_level har ändrats i ```/config/database.conf```:
 
 ![1.3_loglevel_1](images/1.3_loglevel_1.png)
 
-Om log_level redan = WARNING och mappen /archives/ redan finns när vi kör playbooken sker inga ändringar.
+Om log_level redan = WARNING och mappen ```/archives/``` redan finns när vi kör playbooken sker inga ändringar. ```/archives``` skapas inte igen och log_level ändras inte:
 
 ![1.3_unchanged](images/1.3_unchanged.png)
 
@@ -110,8 +110,9 @@ Vi kan även ändra log_level till något annat, till exempel "ISSUE":
 
 #### Rättigheter
 ```config/database.conf```: 0750, ägaren får läsa, skriva och gå in. Gruppen får läsa och gå in. Övriga får inga rättigheter.
+
 ```reports/```: 0640, ägaren får läsa och skriva. Grupper får läsa. Övriga får inga rättigheter.
 
 ### 1.5 AI-användning
 
-nder projektets gång har jag i viss utsträckning använt mig av LLM-verktyged Claude, då detta, i min mening, förklarar och bryter ner kod på ett sätt som är enkelt att förstå. Jag har använd Claude för att förklara vad exakata komponenter av ett script gör, för att jag själv ska kunna implementera detta i den bashkod som skrivits för detta projekt. 
+Under projektets gång har jag i viss utsträckning använt mig av LLM-verktyged Claude för att förklara och bryta ner kod på ett sätt som är enkelt att förstå. Jag har använd Claude för att förklara vad exakata komponenter av ett script gör, för att jag själv ska kunna implementera detta i den bashkod som skrivits för detta projekt. 

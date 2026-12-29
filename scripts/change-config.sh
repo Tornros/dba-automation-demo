@@ -2,7 +2,7 @@
 
 config="${1:-config/database.conf}"
 value="${2:-WARNING}"
-# Etablerar scriptets namn samt vad som ska ändras: "WARNING"
+# Etablerar vilken fil som ska konfigureras samt vilket meddelande log_level ska ändras till: "WARNING"
 
 if [[ $value != INFO && $value != WARNING && $value != ERROR ]]; then
 	echo "Invalid value: $value" >&2
@@ -19,7 +19,7 @@ fi
 count=$(grep -c '^log_level=' "$config")
 status=$?
 # Räknar antal rader med inledningen "log_level=". $? är resultat från ovan paragraf.
-# Scriptet avslutas åter igen om det inte blir exakt en rad eller om grep misslyckas. 
+# Scriptet avslutas åter igen om det misslyckas. 
 
 if [[ $status -gt 1 || "$count" != 1 ]]; then
 	echo "Expected exactly one log_level entry" >&2
@@ -34,11 +34,11 @@ else
 	status=$?
 	if [[ $status -gt 1 ]]; then exit 1; fi
 fi
-# Finns raden redan med rätt värde avslutas skriptet utan ändring. Finna raden inte, fortsätter scriptet, givet att grep inte fick ett fel.
+# Finns raden redan med rätt värde avslutas skriptet utan ändring. Finns raden inte, fortsätter scriptet, givet att grep inte fick ett fel.
 
 mkdir -p backups || exit 1
 cp -p -- "$config" backups/database-before.conf || exit 1
-# Sparar en kopia av originalet innan vidare ändringar sker
+# Sparar en kopia av originalet innan vidare ändringar sker.
 
 tmp=$(mktemp "${config}.XXXXXX") || exit 1
 trap 'rm -f -- "$tmp"' EXIT
