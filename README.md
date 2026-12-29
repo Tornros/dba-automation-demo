@@ -81,7 +81,7 @@ Skriver vi då endast ```bash scripts/change-config.sh INFO``` tolkas filnamnet 
 
 ### 1.3 Konfigurationshantering med Ansible
 
-```manager.yml```, vår Playbook, här finns våra tasks som ska utföras. Playbooken skapar (idempotent) mappen ```/reports```, ändrar loglevel i filen ```/config/database.conf``` samt ändrar rättigheter. Kommandot körs från projektroten:
+```manager.yml```, vår Playbook, här finns våra tasks som ska utföras. Playbooken skapar (idempotent) mappen ```/archives```, ändrar loglevel till "WARNING" i filen ```/config/database.conf``` samt ändrar rättigheter. Kommandot körs från projektroten:
 
 ```ansible-playbook -i ansible/inventory.yml ansible/manager.yml```
 
@@ -94,19 +94,23 @@ Efter scriptet körs, vår nya mapp har skapats:
 ![1.3_b](images/1.3_b.png)
 ![1.3_c](images/1.3_c.png)
 
-Om log_level redan = ... och mappen /archives/ redan finns sker inga ändringar.
+Log_level har ändrats i ```/config/database.conf```:
+
+![1.3_loglevel_1](images/1.3_loglevel_1.png)
+
+Om log_level redan = WARNING och mappen /archives/ redan finns när vi kör playbooken sker inga ändringar.
+
 ![1.3_unchanged](images/1.3_unchanged.png)
+
+Vi kan även ändra log_level till något annat, till exempel "ISSUE":
+
+```ansible-playbook -i ansible/inventory.yml ansible/manager.yml -e log_level=ISSUE```
+
+![1.3_issue](images/1.3_issue.png)
 
 #### Rättigheter
 ```config/database.conf```: 0750, ägaren får läsa, skriva och gå in. Gruppen får läsa och gå in. Övriga får inga rättigheter.
 ```reports/```: 0640, ägaren får läsa och skriva. Grupper får läsa. Övriga får inga rättigheter.
-
-### 1.4 Versionhantering
-
-Under projektets gång har jag kontinuerlig arbetat med Git och GitHub, för att kunna versionshantera mitt arbete, samt även komma åt och dela med mig av arbetet via internet. 
-
-```.gitignore``` säkerställer att endast relevanta filer delas, samt att irrelevanta och hemliga filer inte syns på repot. 
-
 
 ### 1.5 AI-användning
 
